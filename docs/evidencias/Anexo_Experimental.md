@@ -74,6 +74,21 @@ El tiempo de drenado se cuenta desde el inicio de restauración del secundario y
 
 El modelo es de concurrencia fija. Las condiciones de 50 y 150 VU son distintas y no constituyen repeticiones mutuas. Estas mediciones no identifican por sí solas un cuello de botella.
 
+## E4. Recursos observados durante el escalado
+
+Muestreo de CPU por contenedor cada 1–2 s durante las corridas, expresado como porcentaje de un núcleo. Solo se cuentan intervalos completos entre dos muestras con los mismos contenedores; una corrida sin intervalos válidos se omite.
+
+| Corrida | Réplicas | req/s | Intervalos | PostgreSQL | Nginx | Secundario | Principales (suma) | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| E4-20261130T043938Z-25da2e23 | 1 | 273.84 | 3 | 150.54 % | 9.75 % | 27.59 % | 107.62 % | 293.06 % |
+| E4-20261130T044030Z-6d933d74 | 2 | 417.47 | 3 | 274.41 % | 18.36 % | 47.8 % | 213.16 % | 553.73 % |
+| E4-20261130T044145Z-86d64261 | 3 | 507.5 | 2 | 354.3 % | 22.49 % | 57.2 % | 274.44 % | 708.44 % |
+| E4-20261130T044315Z-36b874b9 | 1 | 281.33 | 3 | 146.32 % | 9.77 % | 28.37 % | 109.01 % | 299.62 % |
+| E4-20261130T044408Z-895d3b91 | 2 | 420.43 | 2 | 276.64 % | 18.66 % | 47.5 % | 210.36 % | 553.15 % |
+| E4-20261130T044524Z-1bd9acd5 | 3 | 489.82 | 2 | 343.94 % | 22.33 % | 55.83 % | 278.78 % | 700.88 % |
+
+*Lectura.* PostgreSQL es el mayor consumidor de CPU en todas las condiciones muestreadas y su trabajo crece con el número de réplicas, porque cada venta abre una transacción contra la misma base. El consumo total también crece, de modo que el sistema no queda ocioso al agregar réplicas. La resolución del muestreo es baja (pocos intervalos por corrida) y el host es una máquina virtual compartida: estos datos **no** demuestran por sí solos que la base sea el límite, solo son compatibles con esa explicación y descartan CPU ociosa.
+
 ## E5. Invariantes del stock
 
 | Corrida | HTTP | Stock inicial → final | Movimiento neto | Desvío I1 | Movimientos con stock negativo | Controles verificados | Comprobaciones fallidas |
@@ -92,19 +107,3 @@ El modelo es de concurrencia fija. Las condiciones de 50 y 150 VU son distintas 
 | E6-20261130T035056Z-9c74e8fd | Sin cabecera | 100 | 100 | 100 | 100 | 100 | 100/100 | Ninguno | Sí |
 | E6-20261130T035108Z-f9b27228 | ID enviado | 100 | 100 | 100 | 100 | 100 | 100/100 | Ninguno | Sí |
 | E6-20261130T035108Z-f9b27228 | Sin cabecera | 100 | 100 | 100 | 100 | 100 | 100/100 | Ninguno | Sí |
-
-## E4. Recursos observados durante el escalado
-
-Muestreo de CPU por contenedor cada 1–2 s durante las corridas, expresado como porcentaje de un núcleo. Solo se cuentan intervalos completos entre dos muestras con los mismos contenedores; una corrida sin intervalos válidos se omite.
-
-| Corrida | Réplicas | req/s | Intervalos | PostgreSQL | Nginx | Secundario | Principales (suma) | Total |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| E4-20261130T043938Z-25da2e23 | 1 | 273.84 | 3 | 150.54 % | 9.75 % | 27.59 % | 107.62 % | 293.06 % |
-| E4-20261130T044030Z-6d933d74 | 2 | 417.47 | 3 | 274.41 % | 18.36 % | 47.8 % | 213.16 % | 553.73 % |
-| E4-20261130T044145Z-86d64261 | 3 | 507.5 | 2 | 354.3 % | 22.49 % | 57.2 % | 274.44 % | 708.44 % |
-| E4-20261130T044315Z-36b874b9 | 1 | 281.33 | 3 | 146.32 % | 9.77 % | 28.37 % | 109.01 % | 299.62 % |
-| E4-20261130T044408Z-895d3b91 | 2 | 420.43 | 2 | 276.64 % | 18.66 % | 47.5 % | 210.36 % | 553.15 % |
-| E4-20261130T044524Z-1bd9acd5 | 3 | 489.82 | 2 | 343.94 % | 22.33 % | 55.83 % | 278.78 % | 700.88 % |
-
-*Lectura.* PostgreSQL es el mayor consumidor de CPU en todas las condiciones muestreadas y su trabajo crece con el número de réplicas, porque cada venta abre una transacción contra la misma base. El consumo total también crece, de modo que el sistema no queda ocioso al agregar réplicas. La resolución del muestreo es baja (pocos intervalos por corrida) y el host es una máquina virtual compartida: estos datos **no** demuestran por sí solos que la base sea el límite, solo son compatibles con esa explicación y descartan CPU ociosa.
-
