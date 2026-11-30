@@ -1,0 +1,10 @@
+a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635 sha256:9d9e487c1bd6413c52ccb3c02f46c8e37fa1e1d1a32a84519eb4e68d0ad1da30 [docker.io/library/postgres:16-alpine] PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+PG_VERSION=16.16
+dc73b49f5124cf2ee538dfbdfbd121f0b4ccdcb20fea30f3a81bd477c02e2bb5 sha256:0dcc88822d45581e65ae329f8be769762bf628d3b2bb7d2a077d4aa5c98b30e3 [docker.io/library/nginx:1.28-alpine] PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+NGINX_VERSION=1.28.3
+b791832e17c3a8a5897bdb5087381ffbc07b77bc634d204bf603b5f63c1ffe57 sha256:d8d97e479cdc64f052f81f129362168717c59783ade8dcc1abd22e1cca8dbd7c [docker.io/library/node:24-alpine] PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+NODE_VERSION=24.22.3
+ce879ec1a215dc71c0edb240aaa80796b5bfe55cf3eb6d5cff68016516c99baa sha256:898a8d380db900f514c05a1ec0c42f0d5035813daaaa76f1c3c75853144993ae [docker.io/library/inventario-auditoria-lab-principal2:latest docker.io/library/inventario-auditoria-lab-principal1:latest docker.io/library/inventario-auditoria-lab-principal3:latest docker.io/library/inventario-auditoria-principal1:latest docker.io/library/inventario-auditoria-principal3:latest docker.io/library/inventario-auditoria-principal2:latest] PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+NODE_VERSION=24.22.3
+a6e1eb6c75bb72bee050812a3d0c70d47dc793092fb5360b6dc2db542ad24f1c sha256:9f1cb3a13dba6358f56183ce49fdbd6cdce6bf5132a0544659f00b28d74c4f48 [docker.io/library/inventario-auditoria-lab-secundario:latest docker.io/library/inventario-auditoria-secundario:latest] PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+NODE_VERSION=24.22.3

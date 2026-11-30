@@ -1,0 +1,52 @@
+Verificaci�n final � 2026-11-30T00:03:59-05:00
+
+OK   Informe PDF y Word                               1113835 B / 997364 B
+OK   PDF v�lido                                       
+OK   Informe con figuras y tablas                     4 figuras, 19 tablas
+OK   Anexo en orientaci�n horizontal                  
+OK   Diagrama 01_contexto                             
+OK   Diagrama 02_componentes                          
+OK   Diagrama 03_arquitectura_fisica                  
+OK   Diagrama 04_despliegue                           
+OK   Documento 01_Informe/00_Portada.md               
+OK   Documento 01_Informe/05_Resultados.md            
+OK   Documento 02_Diseno/02_Diagramas.md              
+OK   Documento 03_Pruebas/00_Matriz_Trazabilidad.md   
+OK   Documento 03_Pruebas/01_Fichas_E1_E6.md          
+OK   Documento 04_Operacion/01_Despliegue.md          
+OK   Documento 04_Operacion/02_Observabilidad.md      
+OK   Documento 04_Operacion/03_Guion_Video.md         
+OK   Documento 05_Gestion/00_Checklist_Entregables.md 
+OK   Pendiente humano declarado en portada            
+OK   Corridas E1                                      3 corridas
+OK   Corridas E2                                      3 corridas
+OK   Corridas E3                                      6 corridas
+OK   Corridas E4                                      18 corridas
+OK   Corridas E5                                      3 corridas
+OK   Corridas E6                                      3 corridas
+OK   Total de corridas del corte                      36 corridas
+OK   Invariantes 845d8b2d                             
+OK   Invariantes f2e7ecd4                             
+OK   Invariantes e86843e3                             
+OK   Trazabilidad fa363778                            
+OK   Trazabilidad 9c74e8fd                            
+OK   Trazabilidad f9b27228                            
+OK   Reconciliaci�n b173e94d                          
+OK   Reconciliaci�n 6abfb94c                          
+OK   Reconciliaci�n 5b58cf33                          
+OK   Reconciliaci�n 974eec9b                          
+OK   Reconciliaci�n e86e8a51                          
+OK   Reconciliaci�n fe3e4819                          
+OK   ZIP de evidencias �ntegro                        790 entradas
+OK   ZIP de evidencias con manifiesto                 
+OK   Bundle del historial                             
+OK   Repositorio remoto al d�a                        382e93a
+OK   �rbol de trabajo limpio                          
+OK   Lockfiles en ambos servicios                     
+OK   Configuraci�n sin secretos                       
+OK   Pruebas unitarias del backend                    
+OK   Pruebas del analizador                           OK
+OK   Paquete �ntegro                                  103 entradas
+OK   Paquete con informe y c�digo                     
+
+48 comprobaciones, 0 fallos
