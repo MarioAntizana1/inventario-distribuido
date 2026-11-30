@@ -8,7 +8,7 @@ Antes de cada corrida se fija la revisión del software, la topología, el catá
 
 ## 3.2. Variables e indicadores
 
-Se manipulan condición de falla, número de réplicas y concurrencia. Se controlan revisión de software, catálogo, stock, duración y recursos, y se registran interferencias: carga de otros servicios, red y utilización del generador k6. La matriz y las fichas del [plan de pruebas](<../03_Pruebas/01_Fichas_E1_E6.md>) definen los procedimientos y artefactos por escenario.
+Se manipulan condición de falla, número de réplicas y concurrencia. Se controlan revisión de software, catálogo, stock, duración y recursos, y se registran interferencias: carga de otros servicios, red y utilización del generador k6. La matriz y las fichas del [plan de pruebas](../pruebas/01_Fichas_E1_E6.md) definen los procedimientos y artefactos por escenario.
 
 **Tabla 1**
 
@@ -50,8 +50,8 @@ El servicio secundario, PostgreSQL y los puertos del principal quedan dentro de 
 
 ## 3.4. Recolección y reproducibilidad
 
-Los 16 archivos históricos de [datos de k6](<../06_Codigo/inventario-distribuido/datos>) son JSON por líneas (NDJSON). No se dispone localmente de capturas, sondeo de E2, logs correlacionados, métricas internas ni snapshots SQL de esas corridas. Los valores recalculables se informan como tales; los demás se identifican como anotaciones no verificables.
+Los 16 archivos históricos de [datos de k6](../../datos) son JSON por líneas (NDJSON). No se dispone localmente de capturas, sondeo de E2, logs correlacionados, métricas internas ni snapshots SQL de esas corridas. Los valores recalculables se informan como tales; los demás se identifican como anotaciones no verificables.
 
-Para la revisión, el [ejecutor de laboratorio](<../06_Codigo/inventario-distribuido/pruebas/ejecutar.py>) produjo 36 directorios independientes por corrida sin sobrescribir la evidencia histórica: 3 de E1, 3 de E2, 6 de E3 (dos variantes), 18 de E4 (seis por nivel de réplicas), 3 de E5 y 3 de E6. Cada corrida conserva sus propios metadatos, topología, NDJSON y resumen de k6, sondeo y eventos cuando aplica, logs por componente, métricas por instancia y estados SQL. El [consolidador](<../06_Codigo/inventario-distribuido/pruebas/consolidar.py>) selecciona resultados completos posteriores a un corte UTC y genera el [anexo experimental](<../07_Entrega/Evidencias/Anexo_Experimental.md>) con un identificador por corrida. En E3 se separan condición, latencia interna y externa, y reconciliación; para E5 se cotejan snapshots; para E6 se cruza la intersección con los IDs del cliente. Los datos no disponibles o no aplicables no se imputan como cero. Las repeticiones adicionales de E4 se conservan y se reportan en lugar de descartar las menos favorables.
+Para la revisión, el [ejecutor de laboratorio](../../pruebas/ejecutar.py) produjo 36 directorios independientes por corrida sin sobrescribir la evidencia histórica: 3 de E1, 3 de E2, 6 de E3 (dos variantes), 18 de E4 (seis por nivel de réplicas), 3 de E5 y 3 de E6. Cada corrida conserva sus propios metadatos, topología, NDJSON y resumen de k6, sondeo y eventos cuando aplica, logs por componente, métricas por instancia y estados SQL. El [consolidador](../../pruebas/consolidar.py) selecciona resultados completos posteriores a un corte UTC y genera el anexo experimental con un identificador por corrida. En E3 se separan condición, latencia interna y externa, y reconciliación; para E5 se cotejan snapshots; para E6 se cruza la intersección con los IDs del cliente. Los datos no disponibles o no aplicables no se imputan como cero. Las repeticiones adicionales de E4 se conservan y se reportan en lugar de descartar las menos favorables.
 
 Una suite complementaria ejecutó seis verificaciones funcionales con Node y PostgreSQL nativos de Windows. Sirve para contrastar integridad y recuperación, no para medir la disponibilidad o el reparto de Nginx del lote Compose.

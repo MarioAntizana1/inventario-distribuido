@@ -51,7 +51,7 @@ El secundario escucha en 3001 y no se publica al cliente. Consume `POST /despach
 
 ## 3. Persistencia y consistencia
 
-Las fuentes del DDL son el [esquema inicial](<../06_Codigo/inventario-distribuido/base-datos/init.sql>) y la [migración de ventas durables](<../06_Codigo/inventario-distribuido/base-datos/02_ventas_durables.sql>). La base de datos mantiene:
+Las fuentes del DDL son el [esquema inicial](../../base-datos/init.sql) y la [migración de ventas durables](../../base-datos/02_ventas_durables.sql). La base de datos mantiene:
 
 | Entidad | Función |
 |---|---|

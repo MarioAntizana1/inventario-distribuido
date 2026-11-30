@@ -1,6 +1,6 @@
 # 4. RESULTADOS
 
-Las secciones 4.1–4.7 recogen la **serie histórica del 29 de noviembre de 2026**, anterior a la revisión de preentrega. Se basan en 16 archivos NDJSON de [resultados crudos de k6](<../06_Codigo/inventario-distribuido/datos>); las anotaciones de bitácora sin soporte local se distinguen de lo medido. La sección 4.8 y el [anexo experimental](<../07_Entrega/Evidencias/Anexo_Experimental.md>) presentan el lote revisado en WSL. Son series independientes, ejecutadas en entornos diferentes.
+Las secciones 4.1–4.7 recogen la **serie histórica del 29 de noviembre de 2026**, anterior a la revisión de preentrega. Se basan en 16 archivos NDJSON de [resultados crudos de k6](../../datos); las anotaciones de bitácora sin soporte local se distinguen de lo medido. La sección 4.8 y el anexo experimental presentan el lote revisado en WSL. Son series independientes, ejecutadas en entornos diferentes.
 
 ## 4.1. Operación normal (E1)
 
@@ -21,13 +21,13 @@ La media de los tres p95 por corrida fue 100,8 ms; no es el p95 conjunto. Ambas 
 
 ## 4.2. Caída de instancia (E2)
 
-[E2-caida.json](<../06_Codigo/inventario-distribuido/datos/E2-caida.json>) conserva 601 respuestas HTTP 201 en un escenario de 60 s, sin error HTTP. Las latencias p50/p95/p99 fueron 38,8/110,0/165,3 ms y el máximo fue 2 116,1 ms. El 100 % se refiere a toda la corrida, no a una ventana de caída confirmada por un evento archivado.
+[E2-caida.json](../../datos/E2-caida.json) conserva 601 respuestas HTTP 201 en un escenario de 60 s, sin error HTTP. Las latencias p50/p95/p99 fueron 38,8/110,0/165,3 ms y el máximo fue 2 116,1 ms. El 100 % se refiere a toda la corrida, no a una ventana de caída confirmada por un evento archivado.
 
-La [bitácora de despliegue](<../06_Codigo/BITACORA_DESPLIEGUE.md#L94-L107>) anota 0,95 s de RTO y una primera corrida de 14,69 s. No se conserva el sondeo ni la evidencia de pérdida efectiva de la instancia. Los 0,95 s descritos como tiempo a tres sondeos exitosos no prueban recuperación tras una interrupción. La marca histórica declarada, 22:14:12,290, queda aproximadamente 12 s después del inicio inferido de la serie, no el segundo 15 ni el 20 descritos en registros previos. La anotación inicial de 16 fallos en 60 sondeos equivale a 73,3 % de éxito en esos sondeos, no 66,7 %, si el denominador es el mismo. No se usa esa cifra como comparación reproducida.
+La bitácora de despliegue anota 0,95 s de RTO y una primera corrida de 14,69 s. No se conserva el sondeo ni la evidencia de pérdida efectiva de la instancia. Los 0,95 s descritos como tiempo a tres sondeos exitosos no prueban recuperación tras una interrupción. La marca histórica declarada, 22:14:12,290, queda aproximadamente 12 s después del inicio inferido de la serie, no el segundo 15 ni el 20 descritos en registros previos. La anotación inicial de 16 fallos en 60 sondeos equivale a 73,3 % de éxito en esos sondeos, no 66,7 %, si el denominador es el mismo. No se usa esa cifra como comparación reproducida.
 
 ## 4.3. Dependencia detenida (E3)
 
-[E3-dependencia.json](<../06_Codigo/inventario-distribuido/datos/E3-dependencia.json>) conserva 101 respuestas HTTP 202 con el estado `confirmacion_pendiente` observado por los checks. La latencia de cliente p50/p95/p99 fue 30,1/73,4/108,5 ms; el máximo fue 111,8 ms. Estos datos describen la respuesta controlada, no el agotamiento del timeout de 2 s ni la posterior reconciliación. No hay una medición histórica del enlace interno ni un registro de intentos por resultado.
+[E3-dependencia.json](../../datos/E3-dependencia.json) conserva 101 respuestas HTTP 202 con el estado `confirmacion_pendiente` observado por los checks. La latencia de cliente p50/p95/p99 fue 30,1/73,4/108,5 ms; el máximo fue 111,8 ms. Estos datos describen la respuesta controlada, no el agotamiento del timeout de 2 s ni la posterior reconciliación. No hay una medición histórica del enlace interno ni un registro de intentos por resultado.
 
 ## 4.4. Escalabilidad horizontal (E4)
 
@@ -53,13 +53,13 @@ Dos instancias registraron mayor throughput que una o tres en las tres series. L
 
 ## 4.5. Concurrencia y consistencia (E5)
 
-[E5-concurrencia.json](<../06_Codigo/inventario-distribuido/datos/E5-concurrencia.json>) conserva 50 solicitudes: 20 HTTP 201 y 30 HTTP 409. Los checks de la corrida clasifican los 409 como rechazos esperados de stock. La p50/p95/p99 fue 295,8/326,1/330,2 ms; 330,2 ms es también la duración de la solicitud HTTP más lenta, no de toda la prueba. El escenario se describe con stock inicial de 20 y predicción de stock final 0. No se conservan snapshots que confirmen stock final, movimientos netos o ausencia de violaciones persistidas. El 60 % de respuestas 409 no debe interpretarse como 60 % de fallos de negocio.
+[E5-concurrencia.json](../../datos/E5-concurrencia.json) conserva 50 solicitudes: 20 HTTP 201 y 30 HTTP 409. Los checks de la corrida clasifican los 409 como rechazos esperados de stock. La p50/p95/p99 fue 295,8/326,1/330,2 ms; 330,2 ms es también la duración de la solicitud HTTP más lenta, no de toda la prueba. El escenario se describe con stock inicial de 20 y predicción de stock final 0. No se conservan snapshots que confirmen stock final, movimientos netos o ausencia de violaciones persistidas. El 60 % de respuestas 409 no debe interpretarse como 60 % de fallos de negocio.
 
 ## 4.6. Comunicación y trazabilidad (E3 y E6)
 
 Las latencias de 110,0 ms de E2 y 73,4 ms de E3 son p95 medidos desde k6 para el POST de venta, no del tramo principal → secundario. La proporción histórica de errores o timeouts de ese enlace no es verificable.
 
-[E6-trazabilidad.json](<../06_Codigo/inventario-distribuido/datos/E6-trazabilidad.json>) conserva 100 HTTP 201 y 100 checks positivos de presencia de `requestId` en la respuesta. Los checks originales no prueban igualdad con el identificador enviado ni se dispone de los logs necesarios para contar la intersección de IDs. No se reporta un porcentaje histórico de trazabilidad extremo a extremo.
+[E6-trazabilidad.json](../../datos/E6-trazabilidad.json) conserva 100 HTTP 201 y 100 checks positivos de presencia de `requestId` en la respuesta. Los checks originales no prueban igualdad con el identificador enviado ni se dispone de los logs necesarios para contar la intersección de IDs. No se reporta un porcentaje histórico de trazabilidad extremo a extremo.
 
 ## 4.7. Contraste con los indicadores
 
@@ -82,7 +82,7 @@ El estado histórico de la tabla no se usa para declarar aprobado ningún indica
 
 ## 4.8. Lote revisado en laboratorio aislado
 
-El [anexo experimental](<../07_Entrega/Evidencias/Anexo_Experimental.md>) detalla resultados por identificador de corrida, condiciones y agregados. El lote ejecutó k6 y contenedores en Ubuntu sobre WSL, independiente del despliegue histórico por WiFi.
+El anexo experimental detalla resultados por identificador de corrida, condiciones y agregados. El lote ejecutó k6 y contenedores en Ubuntu sobre WSL, independiente del despliegue histórico por WiFi.
 
 **E1 — Línea base.** Las tres corridas confirmaron las 302 ventas (100/101/101). Los p95 externos por corrida fueron 28,46/29,79/48,71 ms: los tres están bajo 500 ms. Estos valores no miden la capacidad máxima.
 
@@ -102,10 +102,10 @@ El [anexo experimental](<../07_Entrega/Evidencias/Anexo_Experimental.md>) detall
 | 2 | 6 | 375,6 | **418,6** | 480,1 | 143,4 | 197,4 | 0,00 % |
 | 3 | 6 | 446,0 | **480,8** | 507,5 | 160,7 | 202,6 | 0,00 % |
 
-*Nota.* Los valores por corrida, la ventana medida, la distribución por instancia y el consumo de CPU de cada contenedor están en el [anexo experimental](<../07_Entrega/Evidencias/Anexo_Experimental.md>). El reparto proviene del campo `instancia` de los logs del servicio principal, no de una estimación. El modelo es de concurrencia fija: aumentar usuarios virtuales no equivale a aumentar la tasa ofrecida.
+*Nota.* Los valores por corrida, la ventana medida, la distribución por instancia y el consumo de CPU de cada contenedor están en el anexo experimental. El reparto proviene del campo `instancia` de los logs del servicio principal, no de una estimación. El modelo es de concurrencia fija: aumentar usuarios virtuales no equivale a aumentar la tasa ofrecida.
 
 **E5 — Concurrencia y persistencia.** En cada una de tres corridas, 20 de 50 solicitudes obtuvieron 201 y 30 fueron rechazadas con `409 STOCK_INSUFICIENTE`. El stock del producto 3 pasó de 20 a 0 con movimiento neto −20. Los controles SQL no encontraron desviaciones ni movimientos con saldo negativo. El p95 externo de las tres corridas estuvo entre 402,94 y 426,49 ms. El 409 por stock es el resultado esperado, no un fallo del sistema.
 
 **E6 — Trazabilidad.** Las tres corridas registraron 200 ventas cada una y trazaron las 600. En cada corrida hubo 100/100 identificadores con cabecera enviada y 100/100 generados cuando el cliente no la enviaba, presentes en la respuesta y en la intersección de los logs de Nginx, principal y secundario. El 100 % supera el umbral del 95 % en ambas fases de las corridas observadas.
 
-**Verificación funcional complementaria.** La [integración nativa](<../07_Entrega/Evidencias/integracion-nativa.json>) verificó seis casos de aplicación con PostgreSQL y Node reales. No se usa para sustituir ninguna medición de distribución o falla del lote con Nginx.
+**Verificación funcional complementaria.** La integración nativa verificó seis casos de aplicación con PostgreSQL y Node reales. No se usa para sustituir ninguna medición de distribución o falla del lote con Nginx.

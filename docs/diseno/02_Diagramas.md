@@ -79,7 +79,7 @@ flowchart LR
     end
 ```
 
-La base se valida al arrancar con un healthcheck de PostgreSQL. No hay una dependencia fija de arranque de Nginx respecto de `principal1`: el upstream resuelve `principal1/2/3` con DNS y detecta fallos pasivamente. Solo Nginx mapea un puerto al host; la [definición Compose](<../06_Codigo/inventario-distribuido/docker-compose.yml>) establece redes, montaje de configuración y scripts de inicialización.
+La base se valida al arrancar con un healthcheck de PostgreSQL. No hay una dependencia fija de arranque de Nginx respecto de `principal1`: el upstream resuelve `principal1/2/3` con DNS y detecta fallos pasivamente. Solo Nginx mapea un puerto al host; la [definición Compose](../../docker-compose.yml) establece redes, montaje de configuración y scripts de inicialización.
 
 ## 5. Secuencia de una venta y recuperación
 

@@ -37,7 +37,7 @@ Mostrar el entorno y los contenedores activos. Consultar `/salud` y `/listo` y r
 
 ## 4. Material y cierre
 
-- Tener a mano los [diagramas](<../02_Diseno/02_Diagramas.md>), las [fichas](<../03_Pruebas/01_Fichas_E1_E6.md>), los [resultados históricos](<../01_Informe/05_Resultados.md>) y, cuando esté listo, el anexo nuevo. Mostrar en pantalla cuál revisión se está enseñando.
+- Tener a mano los [diagramas](../diseno/02_Diagramas.md), las [fichas](../pruebas/01_Fichas_E1_E6.md), los [resultados históricos](../informe/05_Resultados.md) y, cuando esté listo, el anexo nuevo. Mostrar en pantalla cuál revisión se está enseñando.
 - Ensayar el arranque y la recuperación en el proyecto de laboratorio; comprobar el puerto y no apuntar al despliegue compartido. Registrar eventos, métricas y estados antes de grabar. Si un escenario tarda más que su bloque, presentar su evidencia fechada junto a una inyección breve y segura.
 - Cerrar diferenciando aceptación de venta, despacho confirmado y disponibilidad de la infraestructura. La redundancia no cubre la pérdida de Nginx, PostgreSQL ni el host. Presentar hallazgos confirmados y pendientes sin sumar indicadores cuyo nivel de cumplimiento no se verificó.
 - Verificar el rango de duración y que cada integrante intervenga con una decisión y una medición. El video se entrega aparte; este guion no lo reemplaza.

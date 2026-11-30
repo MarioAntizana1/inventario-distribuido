@@ -1,16 +1,16 @@
 # Checklist de preentrega — Inventario y Ventas
 
-Rúbrica aplicable: [Semana 11, 10 puntos](<../../Semana 11/Trabajo_Final_Sistemas_Distribuidos_APA7_Rubrica_10.pdf>). Ver [auditoría de la versión anterior](<01_Auditoria_Preentrega.md>) para el origen de los cambios.
+Rúbrica aplicable: Semana 11, 10 puntos. Ver auditoría de la versión anterior para el origen de los cambios.
 
 | Entregable | Estado de preentrega | Referencia |
 |---|---|---|
-| Informe académico | Fuentes corregidas, versión histórica separada de pruebas de preentrega. Completar con los nombres y códigos reales antes de entregar. | [Informe](<../01_Informe>) · [Paquete](<../07_Entrega>) |
-| Código Git e instalación | Código corregido, dos lockfiles, configuración sin secretos y scripts reproducibles. **Publicado** en <https://github.com/MarioAntizana1/inventario-distribuido>. | [Repositorio](<https://github.com/MarioAntizana1/inventario-distribuido>) · [README](<../06_Codigo/inventario-distribuido/README.md>) |
-| Cuatro diagramas obligatorios | Diagramas alineados y renderizados para el informe. | [Mermaid](<../02_Diseno/02_Diagramas.md>) · [Figuras](<../07_Entrega/Figuras>) |
-| Matriz y fichas de prueba | Separan criterio, evidencia original y resultado del laboratorio; acompañar con anexos de cada corrida. | [Matriz](<../03_Pruebas/00_Matriz_Trazabilidad.md>) · [Fichas E1–E6](<../03_Pruebas/01_Fichas_E1_E6.md>) |
-| Validación de código | Sintaxis JavaScript, tres pruebas unitarias y seis regresiones con PostgreSQL real nativo, incluido timeout y recuperación de despacho. | [Pruebas unitarias](<../06_Codigo/inventario-distribuido/servicios/principal/validacion.test.js>) · [Resultados nativos](<../07_Entrega/Evidencias/integracion-nativa.json>) |
-| Datos crudos y procesados | 16 exportaciones históricas; los datos nuevos conservan logs, métricas, sondeo/estado y JSON separado por corrida. | [Históricos](<../06_Codigo/inventario-distribuido/datos>) · [Corridas](<../06_Codigo/inventario-distribuido/evidencias/corridas>) |
-| Sustentación técnica | Guion listo para ensayo; **falta el video real** de 12–15 min y asignar bloques por integrante. | [Guion](<../04_Operacion/03_Guion_Video.md>) |
+| Informe académico | Fuentes corregidas, versión histórica separada de pruebas de preentrega. Completar con los nombres y códigos reales antes de entregar. | [Informe](../informe/) · Paquete |
+| Código Git e instalación | Código corregido, dos lockfiles, configuración sin secretos y scripts reproducibles. **Publicado** en <https://github.com/MarioAntizana1/inventario-distribuido>. | [Repositorio](<https://github.com/MarioAntizana1/inventario-distribuido>) · [README](../../README.md) |
+| Cuatro diagramas obligatorios | Diagramas alineados y renderizados para el informe. | [Mermaid](../diseno/02_Diagramas.md) · Figuras |
+| Matriz y fichas de prueba | Separan criterio, evidencia original y resultado del laboratorio; acompañar con anexos de cada corrida. | [Matriz](../pruebas/00_Matriz_Trazabilidad.md) · [Fichas E1–E6](../pruebas/01_Fichas_E1_E6.md) |
+| Validación de código | Sintaxis JavaScript, tres pruebas unitarias y seis regresiones con PostgreSQL real nativo, incluido timeout y recuperación de despacho. | [Pruebas unitarias](../../servicios/principal/validacion.test.js) · Resultados nativos |
+| Datos crudos y procesados | 16 exportaciones históricas; los datos nuevos conservan logs, métricas, sondeo/estado y JSON separado por corrida. | [Históricos](../../datos) · [Corridas](../../evidencias/corridas) |
+| Sustentación técnica | Guion listo para ensayo; **falta el video real** de 12–15 min y asignar bloques por integrante. | [Guion](../operacion/03_Guion_Video.md) |
 
 ## Antes de subir al aula
 
