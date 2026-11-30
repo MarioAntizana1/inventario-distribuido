@@ -6,7 +6,7 @@ Proyecto académico: una API REST para inventario y ventas con PostgreSQL 16, tr
 
 ## Documentación de la entrega
 
-- **Informe final (PDF, APA 7):** [`Informe_Final.pdf`](Informe_Final.pdf) — incluye el anexo con las 36 corridas experimentales.
+- **Informe final (PDF, APA 7):** [`docs/informe/Informe_Final.pdf`](docs/informe/Informe_Final.pdf) — incluye el anexo con las 36 corridas experimentales.
 - Fuentes del informe, diseño, pruebas, operación y gestión en [`docs/`](docs/).
 - Cuatro diagramas obligatorios en [`docs/diagramas/`](docs/diagramas/).
 - Evidencia resumida y verificación técnica en [`docs/evidencias/`](docs/evidencias/).
