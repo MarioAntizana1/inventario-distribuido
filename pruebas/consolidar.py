@@ -86,7 +86,7 @@ def resumen(filas):
 
 
 def md(filas, desde):
-    secciones = ['# Anexo: resultados del lote aislado',
+    secciones = ['# Anexo B. Resultados del lote aislado',
                  f'Incluye **{len(filas)} corridas** con `resultado.json` y un identificador UTC posterior a `{desde}`. '
                  'Los datos históricos y las corridas de prueba anteriores al corte no se mezclan. «N/D» indica dato no disponible '
                  'o no aplicable; no equivale a cero ni a cumplimiento. Cada ID corresponde a una carpeta en `evidencias/corridas/`.']
