@@ -1,0 +1,84 @@
+{
+  "entorno": "win32 nativo en bucle local, sin proxy ni contenedores",
+  "node": "v24.18.0",
+  "resultados": [
+    {
+      "nombre": "CRUD de producto sin historial",
+      "resultado": "pasó",
+      "timestamp": "2026-11-30T03:40:00.328Z",
+      "duracionMs": 90,
+      "mediciones": {
+        "http": [
+          201,
+          200,
+          200,
+          204,
+          404
+        ],
+        "snapshotEliminado": true
+      }
+    },
+    {
+      "nombre": "Idempotencia simultánea sobre dos principales",
+      "resultado": "pasó",
+      "timestamp": "2026-11-30T03:40:00.419Z",
+      "duracionMs": 167,
+      "mediciones": {
+        "solicitudes": 12,
+        "repeticiones": 11,
+        "conflicto": 409,
+        "ventas": 1,
+        "despachos": 1,
+        "stockDescontado": 1
+      }
+    },
+    {
+      "nombre": "Ventas multiproducto en orden opuesto",
+      "resultado": "pasó",
+      "timestamp": "2026-11-30T03:40:00.586Z",
+      "duracionMs": 300,
+      "mediciones": {
+        "solicitudes": 12,
+        "confirmadas": 12,
+        "reordenada": 200
+      }
+    },
+    {
+      "nombre": "Caída del secundario y recuperación con otra instancia",
+      "resultado": "pasó",
+      "timestamp": "2026-11-30T03:40:00.886Z",
+      "duracionMs": 1321,
+      "mediciones": {
+        "http": 202,
+        "principalOriginalDetenido": true,
+        "estadoFinal": "confirmada",
+        "despachos": 1,
+        "movimientos": 1
+      }
+    },
+    {
+      "nombre": "Dependencia lenta dispara timeout y se reconcilia",
+      "resultado": "pasó",
+      "timestamp": "2026-11-30T03:40:02.208Z",
+      "duracionMs": 2573,
+      "mediciones": {
+        "http": 202,
+        "motivo": "timeout",
+        "latenciaMs": 821,
+        "estadoFinal": "confirmada",
+        "despachos": 1,
+        "movimientos": 1
+      }
+    },
+    {
+      "nombre": "Invariante global de stock y ausencia de despachos huérfanos",
+      "resultado": "pasó",
+      "timestamp": "2026-11-30T03:40:04.781Z",
+      "duracionMs": 4,
+      "mediciones": {
+        "violaciones": 0,
+        "huerfanos": 0
+      }
+    }
+  ]
+}

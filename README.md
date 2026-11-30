@@ -4,6 +4,15 @@ Proyecto académico: una API REST para inventario y ventas con PostgreSQL 16, tr
 
 **Límite de disponibilidad:** se cubre la caída de una instancia principal y la respuesta degradada ante fallos del secundario; PostgreSQL, Nginx y el host no son redundantes. La API pública no se debe exponer a Internet; no trae autenticación de usuarios ni TLS. Se puede definir `SECRET_DESPACHOS` para autenticar la llamada interna.
 
+## Documentación de la entrega
+
+- **Informe final (PDF, APA 7):** [`Informe_Final.pdf`](Informe_Final.pdf) — incluye el anexo con las 36 corridas experimentales.
+- Fuentes del informe, diseño, pruebas, operación y gestión en [`docs/`](docs/).
+- Cuatro diagramas obligatorios en [`docs/diagramas/`](docs/diagramas/).
+- Evidencia resumida y verificación técnica en [`docs/evidencias/`](docs/evidencias/).
+
+Resumen de resultados medidos en un laboratorio aislado (WSL/Podman): E1 p95 28,5–48,7 ms; E2 99,77–99,78 % de ventas confirmadas en la ventana de caída; E3 timeout interno ≈2 s con drenado verificado; E4 278,6 → 418,6 → 480,8 req/s con 1, 2 y 3 réplicas (0 % de errores); E5 stock 20 → 0 sin desvíos; E6 600/600 ventas correlacionadas en los tres logs. Los detalles, límites y datos crudos están en el informe y su anexo.
+
 ## Arranque limpio
 
 Requiere Docker Engine y Compose v2. En Linux/macOS, o en un shell compatible:

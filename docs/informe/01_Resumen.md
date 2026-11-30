@@ -1,0 +1,11 @@
+# RESUMEN
+
+Este trabajo estudia un sistema distribuido de inventario y ventas sobre Docker Compose. Nginx distribuye las solicitudes HTTP entre instancias independientes del servicio principal; este registra ventas y descuenta stock en PostgreSQL, y un servicio secundario confirma el despacho mediante una API REST privada. Se efectuaron dos series en entornos distintos: una histórica en un servidor con enlace inalámbrico y una revisión instrumentada en un laboratorio aislado sobre WSL.
+
+En el lote revisado se confirmaron 302 de 302 ventas en operación normal, con p95 de 28,46 a 48,71 ms según la corrida. Al perder una réplica, la disponibilidad de ventas dentro de la ventana fue de 99,77 % a 99,78 %. Se registró un 502 por corrida, sin interrupción observable en el sondeo de preparación; por ello no se estimó un tiempo de recuperación con ese sondeo. Al detener o retrasar el secundario, la bandeja de salida transaccional permitió aceptar ventas pendientes y distinguir el rechazo rápido del timeout interno cercano a 2 s. La recuperación se verificó con estados persistidos y sin un segundo descuento de stock en las corridas con drenado acreditado.
+
+En escalabilidad, con 50 usuarios virtuales constantes y seis corridas por nivel, el throughput mediano creció de 278,6 a 418,6 y a 480,8 req/s con una, dos y tres réplicas; las 18 corridas no registraron errores y el p95 se mantuvo entre 143,4 y 260,0 ms, con un reparto de carga prácticamente uniforme. La ganancia se concentra en la primera réplica adicional, de modo que la curva se aplana en lugar de crecer linealmente; el muestreo de CPU sitúa a PostgreSQL como el mayor consumidor y descarta un sistema ocioso.
+
+En concurrencia, cada una de tres corridas confirmó 20 ventas, rechazó 30 por stock y dejó saldo cero sin desvíos persistidos. Las 600 ventas de trazabilidad se correlacionaron con los logs de los tres componentes. La serie histórica conserva métricas de cliente, pero carece de evidencia para verificar RTO y correlación integral. Las diferencias de entorno impiden atribuir al software las variaciones entre series. El dominio de fallo se limita a procesos de un único host; los datos de rendimiento no identifican por sí solos cuál es el cuello de botella.
+
+**Palabras clave:** sistemas distribuidos, tolerancia a fallos, inventario, consistencia, observabilidad.
