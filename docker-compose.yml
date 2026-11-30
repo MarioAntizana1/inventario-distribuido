@@ -1,0 +1,93 @@
+x-principal: &principal
+  build: ./servicios/principal
+  restart: unless-stopped
+  environment: &principal_env
+    DB_HOST: bd
+    DB_NAME: ${POSTGRES_DB:-inventario}
+    DB_USER: ${POSTGRES_USER:-inv}
+    DB_PASSWORD: ${POSTGRES_PASSWORD:?Configura POSTGRES_PASSWORD en .env}
+    DB_CONNECTION_TIMEOUT_MS: ${DB_CONNECTION_TIMEOUT_MS:-3000}
+    DB_STATEMENT_TIMEOUT_MS: ${DB_STATEMENT_TIMEOUT_MS:-5000}
+    DB_LOCK_TIMEOUT_MS: ${DB_LOCK_TIMEOUT_MS:-4000}
+    SECUNDARIO_URL: ${SECUNDARIO_URL:-http://secundario:3001}
+    TIMEOUT_SECUNDARIO_MS: ${TIMEOUT_SECUNDARIO_MS:-2000}
+    OUTBOX_POLL_MS: ${OUTBOX_POLL_MS:-1000}
+    SECRET_DESPACHOS: ${SECRET_DESPACHOS:-}
+    LOG_LEVEL: ${LOG_LEVEL:-info}
+  expose: ["3000"]
+  depends_on:
+    bd:
+      condition: service_healthy
+  stop_grace_period: 15s
+
+services:
+  bd:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-inventario}
+      POSTGRES_USER: ${POSTGRES_USER:-inv}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configura POSTGRES_PASSWORD en .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./base-datos/init.sql:/docker-entrypoint-initdb.d/10_init.sql:ro
+      - ./base-datos/02_ventas_durables.sql:/docker-entrypoint-initdb.d/20_ventas_durables.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+      start_period: 5s
+
+  secundario:
+    build: ./servicios/secundario
+    restart: unless-stopped
+    environment:
+      DB_HOST: bd
+      DB_NAME: ${POSTGRES_DB:-inventario}
+      DB_USER: ${POSTGRES_USER:-inv}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Configura POSTGRES_PASSWORD en .env}
+      DB_CONNECTION_TIMEOUT_MS: ${DB_CONNECTION_TIMEOUT_MS:-3000}
+      DB_STATEMENT_TIMEOUT_MS: ${DB_STATEMENT_TIMEOUT_MS:-5000}
+      DB_LOCK_TIMEOUT_MS: ${DB_LOCK_TIMEOUT_MS:-4000}
+      SECRET_DESPACHOS: ${SECRET_DESPACHOS:-}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    expose: ["3001"]
+    depends_on:
+      bd:
+        condition: service_healthy
+    stop_grace_period: 15s
+
+  principal1:
+    <<: *principal
+    environment:
+      <<: *principal_env
+      INSTANCIA: principal-1
+
+  principal2:
+    <<: *principal
+    environment:
+      <<: *principal_env
+      INSTANCIA: principal-2
+
+  principal3:
+    <<: *principal
+    environment:
+      <<: *principal_env
+      INSTANCIA: principal-3
+
+  nginx:
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:${HTTP_PORT:-19080}:80"
+    environment:
+      NGINX_ENTRYPOINT_LOCAL_RESOLVERS: '1'
+      NGINX_ENVSUBST_OUTPUT_DIR: /etc/nginx
+      NGINX_ENVSUBST_FILTER: '^NGINX_LOCAL_RESOLVERS$'
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/templates/nginx.conf.template:ro
+      - ./nginx/panel:/usr/share/nginx/html/panel:ro
+
+volumes:
+  pgdata:

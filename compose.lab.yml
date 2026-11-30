@@ -1,0 +1,5 @@
+# Override experimental: usar exclusivamente con un proyecto Compose desechable.
+services:
+  secundario:
+    environment:
+      DESPACHO_RETRASO_MS: ${DESPACHO_RETRASO_MS:-0}

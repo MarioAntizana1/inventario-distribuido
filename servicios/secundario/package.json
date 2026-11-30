@@ -1,0 +1,11 @@
+{
+  "name": "inventario-secundario",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Servicio secundario: confirmación de despachos",
+  "main": "src/index.js",
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.11.5"
+  }
+}

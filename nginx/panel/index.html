@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventario y Ventas — Panel</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: #0f1115; color: #e6e8ee; padding: 24px; }
+  h1 { font-size: 20px; margin: 0 0 4px; font-weight: 600; }
+  .sub { color: #8b93a7; font-size: 13px; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .card { background: #171a21; border: 1px solid #242938; border-radius: 10px; padding: 14px 16px; }
+  .label { color: #8b93a7; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .value { font-size: 26px; font-weight: 650; margin-top: 6px; }
+  .ok { color: #4ade80; }
+  .warn { color: #fbbf24; }
+  .bad { color: #f87171; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: #8b93a7;
+       margin: 28px 0 10px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #222734; }
+  th { color: #8b93a7; font-weight: 500; font-size: 12px; text-transform: uppercase; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .bar { height: 6px; background: #242938; border-radius: 3px; overflow: hidden; margin-top: 5px; }
+  .bar > span { display: block; height: 100%; background: #3b82f6; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px;
+          background: #1e3a2f; color: #4ade80; }
+  .pill.pend { background: #3a2e14; color: #fbbf24; }
+  .foot { margin-top: 28px; color: #6b7280; font-size: 12px; }
+  .instancias { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .chip { background: #1b2130; border: 1px solid #2a3145; border-radius: 8px;
+          padding: 6px 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<h1>Inventario y Ventas</h1>
+<div class="sub">
+  Sistema distribuido · <span id="api"></span> ·
+  actualizado <span id="hora">—</span>
+</div>
+
+<h2>Estado</h2>
+<div class="grid">
+  <div class="card">
+    <div class="label">Instancia que atiende</div>
+    <div class="value" id="instancia">—</div>
+  </div>
+  <div class="card">
+    <div class="label">Ventas confirmadas</div>
+    <div class="value ok" id="confirmadas">—</div>
+  </div>
+  <div class="card">
+    <div class="label">Confirmación pendiente</div>
+    <div class="value warn" id="pendientes">—</div>
+  </div>
+  <div class="card">
+    <div class="label">Solicitudes totales</div>
+    <div class="value" id="solicitudes">—</div>
+  </div>
+</div>
+
+<div class="instancias" id="instancias"></div>
+
+<h2>Productos</h2>
+<table>
+  <thead>
+    <tr><th>SKU</th><th>Producto</th><th class="num">Precio</th>
+        <th class="num">Stock</th><th style="width:180px">Nivel</th></tr>
+  </thead>
+  <tbody id="productos"></tbody>
+</table>
+
+<h2>Últimas ventas</h2>
+<table>
+  <thead>
+    <tr><th class="num">ID</th><th>Cliente</th><th class="num">Total</th><th>Estado</th><th>Despacho</th></tr>
+  </thead>
+  <tbody id="ventas"></tbody>
+</table>
+
+<div class="foot">
+  Endpoints disponibles: <code>/salud</code> · <code>/api/productos</code> ·
+  <code>/api/ventas</code> · <code>/metricas/1..3</code>
+</div>
+
+<script>
+const API = location.origin;
+document.getElementById('api').textContent = API;
+
+async function json (ruta) {
+  const r = await fetch(ruta, { cache: 'no-store' });
+  if (!r.ok) throw new Error(ruta + ' -> ' + r.status);
+  return r.json();
+}
+
+async function texto (ruta) {
+  const r = await fetch(ruta, { cache: 'no-store' });
+  if (!r.ok) throw new Error(ruta + ' -> ' + r.status);
+  return r.text();
+}
+
+// Los campos de catálogos y ventas no se interpretan como HTML.
+const entidadesHtml = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+function textoSeguro (valor) {
+  return String(valor ?? '').replace(/[&<>"']/g, c => entidadesHtml[c]);
+}
+
+async function refrescar () {
+  try {
+    const salud = await json('/salud');
+    document.getElementById('instancia').textContent = salud.instancia;
+
+    const [p1, p2, p3] = await Promise.all([
+      texto('/metricas/1').catch(() => ''),
+      texto('/metricas/2').catch(() => ''),
+      texto('/metricas/3').catch(() => ''),
+    ]);
+
+    let confirmadas = 0, pendientes = 0, solicitudes = 0;
+    const instancias = [];
+    [p1, p2, p3].forEach((t, i) => {
+      const c = t.split('\n').filter(l => l.startsWith('ventas_total{estado="confirmada"'))
+                   .reduce((s, l) => s + Number(l.split(' ').pop()), 0);
+      const p = t.split('\n').filter(l => l.startsWith('ventas_total{estado="confirmacion_pendiente"'))
+                   .reduce((s, l) => s + Number(l.split(' ').pop()), 0);
+      const s = t.split('\n').filter(l => l.startsWith('solicitudes_total'))
+                   .reduce((a, l) => a + Number(l.split(' ').pop()), 0);
+      confirmadas += c; pendientes += p; solicitudes += s;
+      instancias.push({ n: i + 1, c, p, s, vivo: t.length > 0 });
+    });
+
+    document.getElementById('confirmadas').textContent = confirmadas;
+    document.getElementById('pendientes').textContent = pendientes;
+    document.getElementById('solicitudes').textContent = solicitudes;
+
+    document.getElementById('instancias').innerHTML = instancias.map(i =>
+      `<div class="chip">${i.vivo ? '🟢' : '🔴'} principal-${i.n} ·
+        ${i.c} confirmadas · ${i.p} pendientes · ${i.s} req</div>`).join('');
+
+    const productos = await json('/api/productos');
+    const maxStock = Math.max(...productos.map(p => p.stock), 1);
+    document.getElementById('productos').innerHTML = productos.map(p => `
+      <tr>
+        <td>${textoSeguro(p.sku)}</td>
+        <td>${textoSeguro(p.nombre)}</td>
+        <td class="num">S/ ${Number(p.precio).toFixed(2)}</td>
+        <td class="num">${p.stock}</td>
+        <td><div class="bar"><span style="width:${Math.min(100, 100 * p.stock / maxStock)}%"></span></div></td>
+      </tr>`).join('');
+
+    const ventas = await json('/api/ventas');
+    document.getElementById('ventas').innerHTML = ventas.slice(0, 8).map(v => `
+      <tr>
+        <td class="num">${v.id}</td>
+        <td>${textoSeguro(v.cliente)}</td>
+        <td class="num">S/ ${Number(v.total).toFixed(2)}</td>
+        <td><span class="pill ${v.estado === 'confirmada' ? '' : 'pend'}">${textoSeguro(v.estado)}</span></td>
+        <td>${textoSeguro(v.despacho_id || '—')}</td>
+      </tr>`).join('');
+
+    document.getElementById('hora').textContent = new Date().toLocaleTimeString();
+  } catch (e) {
+    document.getElementById('instancia').textContent = 'sin conexión';
+    document.getElementById('instancia').className = 'value bad';
+    console.error(e);
+  }
+}
+
+refrescar();
+setInterval(refrescar, 5000);
+</script>
+</body>
+</html>

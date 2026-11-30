@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+npm-debug.log*
+*.log
+*.dump
+*.backup
+/lab/.runtime/
+/datos/
+/evidencias/
+# Los datos y logs se conservan en un anexo separado; no se suben secretos ni registros sin revisar.
