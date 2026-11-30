@@ -2,9 +2,13 @@
 from io import StringIO
 import json
 from pathlib import Path
+import tempfile
 import unittest
 
 from analizar import disponibilidad_e2, latencias, rto, resumen_k6, trazabilidad
+
+RAIZ = Path(__file__).resolve().parents[1]
+HISTORICO = RAIZ / 'datos' / 'E2-caida.json'
 
 
 class ArchivoMemoria:
@@ -34,9 +38,27 @@ class AnalisisTests(unittest.TestCase):
         self.assertEqual(latencias([100, 0]), {'n': 2, 'max': 100, 'p50': 50, 'p95': 95, 'p99': 99})
         self.assertIsNone(latencias([]))
 
+    def test_jsonl_sintetico(self):
+        """Analiza un NDJSON real: los datos históricos no se versionan por tamaño."""
+        muestras = [
+            {'type': 'Point', 'metric': 'http_reqs', 'data': {'value': 1, 'tags': {'status': '201'}, 'time': '2026-11-29T00:00:01Z'}},
+            {'type': 'Point', 'metric': 'http_reqs', 'data': {'value': 1, 'tags': {'status': '409'}, 'time': '2026-11-29T00:00:02Z'}},
+            {'type': 'Point', 'metric': 'http_req_duration', 'data': {'value': 10.0, 'time': '2026-11-29T00:00:01Z'}},
+            {'type': 'Point', 'metric': 'http_req_duration', 'data': {'value': 30.0, 'time': '2026-11-29T00:00:02Z'}},
+            {'type': 'Metric', 'metric': 'http_req_duration', 'data': {'value': 0}},
+        ]
+        with tempfile.TemporaryDirectory() as carpeta:
+            archivo = Path(carpeta) / 'k6.json'
+            archivo.write_text(''.join(json.dumps(m) + '\n' for m in muestras), encoding='utf-8')
+            datos, _ = resumen_k6(archivo)
+        self.assertEqual(datos['solicitudes'], 2)
+        self.assertEqual(datos['estados_http'], {'201': 1, '409': 1})
+        self.assertEqual(datos['latencia_http_ms']['n'], 2)
+        self.assertEqual(datos['latencia_http_ms']['max'], 30.0)
+
+    @unittest.skipUnless(HISTORICO.is_file(), 'datos históricos fuera del repositorio; se entregan en el ZIP de evidencias')
     def test_historico_e2(self):
-        archivo = Path(__file__).resolve().parents[1] / 'datos' / 'E2-caida.json'
-        datos, _ = resumen_k6(archivo)
+        datos, _ = resumen_k6(HISTORICO)
         self.assertEqual(datos['estados_http'], {'201': 601})
         self.assertEqual(datos['latencia_http_ms']['p95'], 110.0359)
         self.assertEqual(datos['latencia_http_ms']['max'], 2116.0552)
