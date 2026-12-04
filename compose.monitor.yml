@@ -1,0 +1,36 @@
+# Monitoreo opcional: Prometheus + Grafana sobre el sistema de inventario.
+# Uso: docker compose -f docker-compose.yml -f compose.monitor.yml up -d
+# Solo publica en loopback; para exponerlo, usa un túnel o un proxy inverso propio.
+
+services:
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    restart: unless-stopped
+    volumes:
+      - ./monitor/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:${PROMETHEUS_PORT:-19090}:9090"
+    depends_on:
+      - principal1
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?Configura GRAFANA_PASSWORD en .env}
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+    volumes:
+      - ./monitor/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana:/var/lib/grafana
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:${GRAFANA_PORT:-13000}:3000"
+    depends_on:
+      - prometheus
+
+volumes:
+  grafana:

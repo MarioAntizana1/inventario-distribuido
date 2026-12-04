@@ -55,6 +55,22 @@ Una venta descuenta stock, persiste detalle y movimiento y añade un despacho a 
 
 El proxy, principal y secundario registran el mismo `X-Request-Id`; el principal devuelve `X-Instance`. El principal registra `invocacion_secundario` con resultado y latencia de la llamada interna. `docker compose logs --timestamps nginx principal1 principal2 principal3 secundario` permite exportarlos. No guardar secretos ni información personal en evidencias.
 
+## Monitoreo opcional
+
+Los contadores están en formato Prometheus en `/metricas` y, por instancia, en `/metricas/1..3`. Para verlos en un tablero se levanta un Compose adicional que **solo publica en loopback**:
+
+```bash
+# Añadir GRAFANA_PASSWORD=<aleatorio> al .env
+docker compose -f docker-compose.yml -f compose.monitor.yml up -d
+# Prometheus: http://127.0.0.1:19090    Grafana: http://127.0.0.1:13000
+```
+
+Grafana aprovisiona la fuente de datos y el tablero «Inventario y ventas — sistema distribuido» con nueve paneles (ventas por estado, p95 del histograma, solicitudes por réplica, invocaciones al secundario, reintentos y errores 4xx/5xx). La vista anónima es de solo lectura. Este panel es para demostración: las cifras del anexo se calcularon con k6 y estado SQL, con el panel apagado.
+
+## Acceso de administración en el laboratorio
+
+`pruebas/habilitar-ssh.sh` crea un `sshd` que escucha únicamente en `127.0.0.1:2222`, con un usuario sin privilegios para revisar contenedores y logs desde el mismo equipo. No abre puertos a la LAN ni a Internet. Para inspeccionar el sistema de forma remota hay que usar un túnel TCP o una VPN, y con claves en lugar de contraseña.
+
 ## Pruebas reproducibles
 
 - Unidad: `node --test servicios/principal/validacion.test.js`.

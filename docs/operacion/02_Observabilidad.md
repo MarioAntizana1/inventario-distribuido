@@ -1,6 +1,6 @@
 # OBSERVABILIDAD
 
-Este protocolo describe la evidencia a producir con la revisión de preentrega. Los registros históricos solo corroboran respuestas del cliente; los artefactos nuevos se archivarán en un anexo por generar. No se requiere un servidor de trazas ni un panel externo para sustentar la métrica, aunque `/panel/` ofrece un cliente estático para la demostración.
+Este protocolo describe la evidencia a producir con la revisión de preentrega. Los registros históricos solo corroboran respuestas del cliente. Para la defensa existe además un **panel opcional con Prometheus y Grafana** (§6), que consume las mismas métricas documentadas aquí: no sustituye la medición de k6 ni el estado SQL, y su captura está en `07_Entrega/Evidencias/dashboard-grafana.png`.
 
 ## 1. Qué mide cada señal
 
@@ -42,3 +42,31 @@ El ejecutor de pruebas conserva metadatos, eventos de parada y regreso y respues
 ## 5. Artefactos para el anexo
 
 Por corrida se conservan logs separados por servicio, métricas por instancia y sus timestamps, metadatos y salidas del procesador. La serie de E2 agrega sondeos/eventos; E3 agrega clasificación y duración del intento interno y estados antes/después; E4 acredita el reparto por `X-Instance` y el upstream; E6 agrega conjuntos de IDs y su intersección. La evidencia de SQL se asocia al ID de corrida y no se reemplaza por contadores en memoria. Eliminar de la copia publicable secretos y datos personales innecesarios sin alterar los datos experimentales.
+
+## 6. Panel opcional: Prometheus y Grafana
+
+El panel es **opcional** y se levanta con un archivo Compose adicional; no forma parte de las mediciones del informe, porque agrega contenedores al host.
+
+```bash
+# Variables necesarias en .env además de las de la aplicación:
+#   GRAFANA_PASSWORD=<valor aleatorio>
+docker compose -f docker-compose.yml -f compose.monitor.yml up -d
+```
+
+| Componente | Puerto por defecto | Qué expone |
+|---|---|---|
+| Prometheus | `127.0.0.1:19090` | Recolecta `/metricas` de cada réplica cada 5 s |
+| Grafana | `127.0.0.1:13000` | Dashboard «Inventario y ventas — sistema distribuido» |
+
+Ambos publican **solo en loopback**. El dashboard se aprovisiona desde `monitor/grafana/provisioning` (fuente de datos y JSON), con nueve paneles: ventas confirmadas, despachos pendientes, réplicas con scrape correcto, solicitudes por segundo por instancia, p95 del histograma, ventas por estado, invocaciones al secundario por resultado, reintentos acumulados y respuestas 4xx/5xx. La vista anónima es de solo lectura (`Viewer`); el usuario administrador usa `GRAFANA_PASSWORD`.
+
+Precauciones al usarlo:
+
+- Prometheus agrega un scrape cada 5 s a cada réplica; para las corridas formales del anexo se dejó apagado.
+- El p95 del panel sale del histograma con buckets de 50, 100, 250, 500, 1000 y 2500 ms y es menos preciso que los percentiles calculados sobre las muestras crudas de k6.
+- Si se expone por un túnel, el panel queda detrás de la misma advertencia que la API: sin autenticación de usuarios en la aplicación. El túnel es solo para demostración y debe cerrarse después.
+- Al detenerse una réplica, sus paneles caen a cero por ausencia de scrape: registrar el evento y no interpretarlo como pérdida de tráfico.
+
+## 7. Acceso de administración por SSH (solo laboratorio)
+
+`pruebas/habilitar-ssh.sh` crea un `sshd` aislado que **escucha solo en loopback** (`127.0.0.1:2222`), con usuario sin privilegios para revisar el proyecto. No abre el puerto a la LAN ni a Internet y no modifica la configuración SSH del sistema más allá de su archivo en `sshd_config.d`. Sirve para inspeccionar contenedores y logs desde el mismo equipo; para acceso remoto se requiere un túnel TCP o una VPN, con claves y no con contraseña.

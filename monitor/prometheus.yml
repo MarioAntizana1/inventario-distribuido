@@ -1,0 +1,19 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 10s
+
+scrape_configs:
+  # Las métricas viven en memoria de cada proceso, así que se consulta cada réplica.
+  - job_name: inventario
+    metrics_path: /metricas
+    static_configs:
+      - targets: ['principal1:3000']
+        labels: { instancia: principal-1 }
+      - targets: ['principal2:3000']
+        labels: { instancia: principal-2 }
+      - targets: ['principal3:3000']
+        labels: { instancia: principal-3 }
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
