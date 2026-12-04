@@ -58,7 +58,7 @@ docker compose -f docker-compose.yml -f compose.monitor.yml up -d
 | Prometheus | `127.0.0.1:19090` | Recolecta `/metricas` de cada réplica cada 5 s |
 | Grafana | `127.0.0.1:13000` | Dashboard «Inventario y ventas — sistema distribuido» |
 
-Ambos publican **solo en loopback**. El dashboard se aprovisiona desde `monitor/grafana/provisioning` (fuente de datos y JSON), con nueve paneles: ventas confirmadas, despachos pendientes, réplicas con scrape correcto, solicitudes por segundo por instancia, p95 del histograma, ventas por estado, invocaciones al secundario por resultado, reintentos acumulados y respuestas 4xx/5xx. La vista anónima es de solo lectura (`Viewer`); el usuario administrador usa `GRAFANA_PASSWORD`.
+Ambos publican **solo en loopback**. El dashboard se aprovisiona desde `monitor/grafana/provisioning` (fuente de datos y JSON), con nueve paneles: ventas confirmadas, despachos pendientes, réplicas con scrape correcto, solicitudes por segundo por instancia, p95 del histograma, ventas por estado, invocaciones al secundario por resultado, reintentos acumulados y respuestas 4xx/5xx. La vista anónima es de solo lectura (`Viewer`); el usuario administrador usa `GRAFANA_PASSWORD`. Captura del tablero en funcionamiento: dashboard-grafana.png.
 
 Precauciones al usarlo:
 
